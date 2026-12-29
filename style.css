@@ -1,0 +1,42 @@
+:root { --ink: #1d2b33; --soft: #4a5c66; --siding: #a9c3c9; --siding-line: #9fbac1; --door: #f4b52b; --white: #fff; --mist: #eef3f4; --line: #cfdadd; color-scheme: light; }
+* { box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { margin: 0; color: var(--ink); background: var(--white); font: 400 1.125rem/1.5 Gabarito, "Trebuchet MS", system-ui, sans-serif; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; } h1, h2, h3 { line-height: 1.08; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; } h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); } h3 { font-size: 1.35rem; } a { color: inherit; text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; } :focus-visible { outline: 3px solid #0b5f8a; outline-offset: 3px; }
+.wrap { max-width: 1160px; margin: auto; padding: 0 1.5rem; } .two { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .skip { position: absolute; left: 1rem; top: -4rem; z-index: 5; padding: .6rem 1rem; background: #fff; } .skip:focus { top: 1rem; }
+
+/* the house: lap siding, white trim, one yellow door */
+.house { background: repeating-linear-gradient(var(--siding) 0 30px, var(--siding-line) 30px 32px); }
+.top { display: flex; align-items: center; gap: 2rem; max-width: 1160px; margin: auto; padding: 1.1rem 1.5rem; } .logo { display: flex; align-items: center; gap: .6rem; font-size: 1.35rem; font-weight: 800; text-decoration: none; white-space: nowrap; } .top nav { display: flex; gap: 1.6rem; margin-left: auto; } .top nav a { text-decoration: none; font-weight: 500; } .top nav a:hover { text-decoration: underline; }
+.call { padding: .55rem 1rem; border-radius: 8px; background: var(--white); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; max-width: 1160px; margin: auto; padding: 1.25rem 1.5rem 0; }
+.pitch { align-self: center; padding-bottom: 1.5rem; } h1 { font-size: clamp(2.4rem, 4.3vw, 3.4rem); } .pitch > p { max-width: 34ch; margin-top: .9rem; font-size: 1.25rem; }
+fieldset { margin: 0; padding: 0; border: 0; } .symptoms { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.5rem; }
+.symptoms label, .slot { position: relative; cursor: pointer; } .symptoms input, .slot input { position: absolute; opacity: 0; inset: 0; } .symptoms span, .slot span { display: flex; align-items: center; min-height: 3rem; padding: 0 1.1rem; border-radius: 8px; background: var(--white); font-weight: 700; } .symptoms span:hover { background: #f3f7f8; } .symptoms :checked + span, .slot :checked + span { background: var(--ink); color: #fff; } .symptoms :focus-visible + span, .slot :focus-visible + span { outline: 3px solid #0b5f8a; outline-offset: 3px; }
+.garage { align-self: end; } .garage svg { display: block; width: 100%; height: auto; }
+
+.door { transform-box: fill-box; transform-origin: 50% 0; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
+[data-door=stuck] .door { animation: strain .5s .1s 2; } [data-door=half] .door { transform: translateY(-46%); } [data-door=crooked] .door { transform: translateY(-10%) rotate(-3.5deg); } [data-door=loud] .door { transform: translateY(-20%); animation: rattle .12s 8; } [data-door=open] .door { transform: translateY(-94%); }
+@keyframes strain { 50% { transform: translateY(-2.5%); } } @keyframes rattle { 25% { transform: translate(-3px, -19.4%); } 75% { transform: translate(3px, -20.6%); } }
+
+.answer { position: relative; z-index: 1; grid-column: 1 / 3; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: center; margin: 0 0 -4rem; padding: 1.75rem 2rem; border-radius: 10px; background: var(--white); box-shadow: 0 10px 30px rgb(29 43 51 / .18); }
+.answer h2 { font-size: 1.7rem; } .answer p { max-width: 62ch; margin-top: .5rem; } .tip b { font-weight: 700; } .price { min-width: 15rem; } .price strong { display: block; font-size: 2.1rem; line-height: 1.1; font-weight: 800; white-space: nowrap; } .price > span { display: block; color: var(--soft); }
+.go { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; margin-top: .9rem; padding: 0 1.5rem; border: 0; border-radius: 8px; background: var(--door); color: var(--ink); font-weight: 800; text-decoration: none; white-space: nowrap; cursor: pointer; } .go:hover { background: #ffc648; } .price .go { width: 100%; }
+
+.prices { padding: 9.5rem 0 5.5rem; } .prices p, .booking p { max-width: 46ch; margin-top: 1rem; } dl > div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .95rem 0; border-bottom: 1px solid var(--line); } dd { font-weight: 700; text-align: right; white-space: nowrap; } a[href^="tel:"] { white-space: nowrap; } .logo small { font-size: 1rem; font-weight: 500; } dl .total { border: 0; }
+.visit { padding: 5rem 0; background: var(--ink); color: #fff; } .visit ol { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 2.5rem; margin-top: 2.25rem; padding: 0; list-style: none; counter-reset: s; } .visit li { counter-increment: s; } .visit li::before { content: counter(s); display: block; margin-bottom: .6rem; color: var(--door); font-size: 3.4rem; line-height: 1; font-weight: 800; } .visit li p { margin-top: .6rem; color: #d3dee2; }
+.booking { padding: 5.5rem 0; background: var(--mist); } .booking h3 { margin-top: 2rem; } .booking h3 + p { margin-top: .4rem; } form { display: grid; gap: 1.1rem; } form[hidden], .done[hidden] { display: none; } form > label, legend { font-weight: 700; }
+form input:not([type=radio]), select { display: block; width: 100%; min-height: 3.25rem; margin-top: .35rem; padding: 0 .9rem; border: 1px solid #72868f; border-radius: 8px; background: #fff; font-weight: 400; } [aria-invalid] { border-color: #a82a1b !important; } .err { display: block; margin-top: .3rem; color: #a02415; font-weight: 500; }
+form fieldset { display: flex; flex-wrap: wrap; gap: .5rem; } legend { margin-bottom: .35rem; } .slot span { border: 1px solid #72868f; font-weight: 500; } form .go { margin: .4rem 0 0; } .booking .fine { margin: 0; color: var(--soft); font-size: 1rem; }
+.done { padding: 2rem; border-radius: 10px; background: #fff; outline: none; } .done h3 { margin: 0; font-size: 1.6rem; } .done .fine { margin-top: 1rem; } .done button { min-height: 3rem; margin-top: 1.25rem; padding: 0 1.1rem; border: 1px solid #72868f; border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
+.questions { padding: 5.5rem 0; } details { border-bottom: 1px solid var(--line); } summary { padding: 1rem 0; font-size: 1.25rem; font-weight: 700; cursor: pointer; } details p { max-width: 60ch; padding-bottom: 1.25rem; }
+footer { padding: 2rem 0; background: var(--ink); color: #d3dee2; font-size: 1rem; } footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; } footer b { color: #fff; } .callbar { display: none; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; } .call { margin-left: auto; } .two { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } .answer { grid-column: 1; grid-template-columns: 1fr; padding: 1.4rem; } .garage { max-width: 30rem; width: 100%; margin: auto; } .visit ol { grid-template-columns: 1fr; gap: 1.75rem; } .visit li { display: grid; grid-template-columns: 3rem 1fr; } .visit li::before { grid-row: 1 / 3; font-size: 2.6rem; } .prices { padding: 7.5rem 0 4rem; } .booking, .questions, .visit { padding: 4rem 0; }
+}
+@media (max-width: 560px) {
+  footer { padding-bottom: 5.6rem; } .call { display: none; } .hero { padding-top: 0; } .pitch { padding-bottom: 1.1rem; } .pitch > p { font-size: 1.125rem; margin-top: .6rem; } .symptoms { gap: .45rem; margin-top: 1rem; } .symptoms span { padding: 0 .8rem; min-height: 2.75rem; } .callbar { position: fixed; inset: auto 0 0; z-index: 3; display: flex; align-items: center; justify-content: center; min-height: 3.6rem; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; } dl > div { gap: 1rem; } .slot { flex: 1 0 auto; } .slot span { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .door { transition: none; animation: none !important; } }

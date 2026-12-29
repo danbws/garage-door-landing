@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tilt &amp; Track Garage Doors: repair in Marlow County (demo site)</title>
+  <meta name="description" content="Demo landing page for a fictional garage door repair company. Pick what the door is doing, see the price range and book a visit.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#A9C3C9">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="house">
+  <header class="top">
+    <a class="logo" href="#main"><img src="icon.svg" alt="" width="36" height="36">Tilt &amp; Track <small>demo</small></a>
+    <nav aria-label="Main"><a href="#prices">Prices</a><a href="#visit">The visit</a><a href="#questions">Questions</a></nav>
+    <a class="call" href="tel:+15555550142"><span>Call </span>(555) 555-0142</a>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <h1>What is your garage door doing?</h1>
+        <p>Pick it here. You will see the likely cause and the price before anyone comes out.</p>
+        <fieldset class="symptoms">
+          <legend class="sr">What the door is doing</legend>
+          <label><input type="radio" name="symptom" value="stuck" checked><span>It won't open</span></label>
+          <label><input type="radio" name="symptom" value="half"><span>It stops halfway</span></label>
+          <label><input type="radio" name="symptom" value="crooked"><span>It hangs crooked</span></label>
+          <label><input type="radio" name="symptom" value="loud"><span>It's very loud</span></label>
+          <label><input type="radio" name="symptom" value="new"><span>I want a new door</span></label>
+        </fieldset>
+      </div>
+      <div class="garage" data-door="stuck">
+        <svg viewBox="0 0 560 430" role="img" aria-labelledby="door-title">
+          <title id="door-title">A yellow garage door acting out the problem you picked</title>
+          <defs>
+            <clipPath id="opening"><rect x="50" y="70" width="460" height="332"/></clipPath>
+            <g id="panel"><rect width="460" height="83" fill="#F4B52B"/><path d="M0 .75h460" stroke="#FFD774" stroke-width="1.5"/><path d="M0 82h460" stroke="#A97408" stroke-width="2"/><g fill="#EBA91B" stroke="#C98C10" stroke-width="1.5"><rect x="16" y="14" width="95" height="54" rx="3"/><rect x="127" y="14" width="95" height="54" rx="3"/><rect x="238" y="14" width="95" height="54" rx="3"/><rect x="349" y="14" width="95" height="54" rx="3"/></g></g>
+          </defs>
+          <path d="M20 40h520v390h-30V70H50v360H20z" fill="#fff"/><path d="M12 28h536v16H12z" fill="#fff"/><path d="M12 44h536v4H12z" fill="#7E9BA3"/>
+          <rect x="50" y="70" width="460" height="332" fill="#22313A"/>
+          <g clip-path="url(#opening)">
+            <path d="M50 340 130 300h300l80 40v62H50z" fill="#34464F"/><rect x="130" y="70" width="300" height="230" fill="#2B3B44"/>
+            <g fill="#4C626C"><rect x="150" y="150" width="90" height="6"/><rect x="150" y="200" width="90" height="6"/><rect x="158" y="118" width="22" height="32"/><rect x="186" y="128" width="34" height="22"/><rect x="162" y="172" width="44" height="28"/></g>
+            <g transform="translate(300 206)"><path d="M10 60c0-26 8-46 24-48h58c16 2 24 22 24 48v30H10z" fill="#C4402F"/><path d="M26 40c2-12 6-18 12-19h50c6 1 10 7 12 19z" fill="#22313A"/><circle cx="26" cy="62" r="8" fill="#FFE9B0"/><circle cx="100" cy="62" r="8" fill="#FFE9B0"/><rect x="14" y="88" width="20" height="16" rx="3" fill="#10191E"/><rect x="92" y="88" width="20" height="16" rx="3" fill="#10191E"/></g>
+            <g class="door"><use href="#panel" x="50" y="70"/><g fill="#CFE4EA" stroke="#C98C10" stroke-width="1.5"><rect x="66" y="84" width="95" height="54" rx="3"/><rect x="177" y="84" width="95" height="54" rx="3"/><rect x="288" y="84" width="95" height="54" rx="3"/><rect x="399" y="84" width="95" height="54" rx="3"/></g><use href="#panel" x="50" y="153"/><use href="#panel" x="50" y="236"/><use href="#panel" x="50" y="319"/><rect x="254" y="372" width="52" height="9" rx="4" fill="#1D2B33"/></g>
+          </g>
+          <rect x="0" y="402" width="560" height="28" fill="#D9DDDC"/><path d="M0 403h560" stroke="#B5BDBC" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="answer" aria-live="polite">
+        <div><h2 data-out="cause">Most likely a broken spring</h2><p data-out="text">The opener hums or strains and the door stays down. Please do not lift it by hand: without the spring, a double door weighs as much as two people.</p><p class="tip"><b>Until we arrive:</b> <span data-out="tip">Leave the door closed and unplug the opener.</span></p></div>
+        <div class="price"><strong data-out="price">$240 to $380</strong><span>parts and labor, <span data-out="time">1 to 2 hours</span></span><a class="go" href="#book">Book this visit</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="prices" id="prices">
+  <div class="wrap two">
+    <div><h2>The price list we carry in the truck</h2><p>You get one written number before we start. If the job turns out smaller, you pay less. If it turns out bigger, we stop and ask. The $49 visit is free when we do the repair.</p></div>
+    <dl>
+      <div><dt>Broken spring</dt><dd>$240 to $380</dd></div>
+      <div><dt>Cable back on, or new pair</dt><dd>$160 to $290</dd></div>
+      <div><dt>Rollers, track or opener settings</dt><dd>$120 to $210</dd></div>
+      <div><dt>Full tune-up, 20 points</dt><dd>$95 to $160</dd></div>
+      <div><dt>New door, installed</dt><dd>$1,350 to $2,900</dd></div>
+      <div class="total"><dt>Visit and diagnosis</dt><dd>$49</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <h2>How the visit goes</h2>
+    <ol>
+      <li><h3>We text when we leave</h3><p>You get the name of the technician and the arrival time, so you are not stuck at home all day.</p></li>
+      <li><h3>We show you the part</h3><p>You see what broke and what it costs. Nothing gets replaced without your yes.</p></li>
+      <li><h3>We test it with you</h3><p>Ten full cycles, the safety sensors and the balance. Then you try it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="wrap two">
+    <div>
+      <h2>Book a visit</h2>
+      <p>Leave a phone number and we call back to confirm the time. Prefer to talk now? <a href="tel:+15555550142">(555) 555-0142</a>, Monday to Saturday, 7 am to 6 pm.</p>
+      <h3>Where we work</h3><p>Marlow, Fernhill, Lower Pine, Easton Bridge and Kettle Creek.</p>
+    </div>
+    <form novalidate>
+      <label>What is the door doing?<select name="problem"><option value="stuck">It won't open</option><option value="half">It stops halfway</option><option value="crooked">It hangs crooked</option><option value="loud">It's very loud</option><option value="new">I want a new door</option></select></label>
+      <label>Your name<input name="name" autocomplete="name" maxlength="60"></label>
+      <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+      <label>Town<select name="town"><option value="">Choose your town</option></select></label>
+      <fieldset><legend>Best time</legend></fieldset>
+      <button class="go" type="submit">Request the visit</button>
+      <p class="fine">This is a demo. Nothing you type is sent or saved.</p>
+    </form>
+    <div class="done" tabindex="-1" hidden></div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2>Before you call</h2>
+    <div>
+      <details open><summary>Can I open the door by hand?</summary><p>Only if the springs are fine. Pull the red cord with the door closed, then lift. If it feels heavy, stop: the spring is broken and the door can fall.</p></details>
+      <details><summary>Do you repair doors from any brand?</summary><p>Yes, all common residential brands. If a part has to be ordered, we tell you the date before you pay anything.</p></details>
+      <details><summary>What if it breaks again?</summary><p>Springs and labor have a two-year warranty. The second visit costs nothing.</p></details>
+      <details><summary>How do I pay?</summary><p>By card or bank transfer when the door works. New doors take a 30% deposit.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p><b>Tilt &amp; Track Garage Doors</b><br>Demo site. The company, prices and phone number are fictional.</p><p>Designed and built by <a href="https://github.com/danbws">Daniel Bichof</a></p></div></footer>
+<a class="callbar" href="tel:+15555550142">Call (555) 555-0142</a>
+<script type="module" src="page.js"></script>
+</body>
+</html>
